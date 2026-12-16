@@ -67,9 +67,16 @@ export default function Home() {
             <p className="role">Cloud &amp; DevOps Engineer</p>
             <p className="intro">I build, automate and scale reliable systems on the cloud.</p>
             <div className="hero-actions">
-              <a className="terminal-button" href="#projects">[ view_projects <ArrowUpRight size={15} /> ]</a>
-              <a className="text-link" href="/resume.pdf" download>resume.pdf ↓</a>
-            </div>
+  <a className="terminal-button" href="#projects">
+    <span>[ view_projects</span>
+    <ArrowUpRight size={15} />
+    <span>]</span>
+  </a>
+
+  <a className="text-link" href="/resume.pdf" download>
+    resume.pdf ↓
+  </a>
+</div>
           </motion.div>
 
           <a className="scroll-cue" href="#datacenter" aria-label="Scroll to data centre animation">
