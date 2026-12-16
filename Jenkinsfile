@@ -8,51 +8,69 @@ pipeline {
     }
 
     environment {
-        CI = 'true'
+        IMAGE_NAME = 'yakshith-portfolio'
+        CONTAINER_NAME = 'yakshith-portfolio'
+        APP_PORT = '3000'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading portfolio source code...'
+                echo 'Checking out source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Installing npm dependencies...'
-                sh 'npm ci'
+                echo 'Building Next.js Docker image'
+                sh 'docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .'
             }
         }
 
-        stage('Build') {
+        stage('Deploy Container') {
             steps {
-                echo 'Building Next.js portfolio...'
-                sh 'npm run build'
+                echo 'Deploying new portfolio container'
+
+                sh '''
+                    docker rm -f "$CONTAINER_NAME" || true
+
+                    docker run -d \
+                      --name "$CONTAINER_NAME" \
+                      --restart unless-stopped \
+                      -p "$APP_PORT:3000" \
+                      "$IMAGE_NAME:$BUILD_NUMBER"
+                '''
             }
         }
 
-        stage('Verify Build') {
+        stage('Verify Deployment') {
             steps {
-                echo 'Checking production build output...'
-                sh 'test -d .next'
+                sh '''
+                    for i in $(seq 1 15); do
+                        if curl -fsS http://localhost:3000/ > /dev/null; then
+                            echo "Portfolio is responding successfully"
+                            exit 0
+                        fi
+                        sleep 2
+                    done
+
+                    echo "Deployment health check failed"
+                    docker logs "$CONTAINER_NAME"
+                    exit 1
+                '''
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: Portfolio build completed!'
+            echo 'CI/CD SUCCESS: Portfolio deployed!'
         }
 
         failure {
-            echo 'FAILED: Check the console output.'
-        }
-
-        always {
-            echo 'Jenkins pipeline execution finished.'
+            echo 'CI/CD FAILED: Check Jenkins console output.'
         }
     }
 }

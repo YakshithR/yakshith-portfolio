@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+Dockerfile
+Jenkinsfile
+README.md
+.env*
+yes
+yes.pub
+
