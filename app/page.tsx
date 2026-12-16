@@ -15,10 +15,10 @@ const projects = [
   },
   {
     number: "02",
-    name: "Containerized Flask Platform",
-    description: "A full-stack Flask and PostgreSQL application packaged with Docker and explored on Kubernetes.",
-    stack: "DOCKER · KUBERNETES · FLASK · POSTGRESQL",
-    href: "https://github.com/",
+    name: "Portfolio site CI/CD pipeline through jenkins",
+    description: "A Next.js portfolio deployed on AWS EC2 using Docker and Jenkins CI/CD, with GitHub integration for automated builds and deployments.",
+    stack: "DOCKER · JENKINS · NODEJS · GITHUB",
+    href: "https://github.com/YakshithR/yakshith-portfolio.git",
   },
   {
     number: "03",
